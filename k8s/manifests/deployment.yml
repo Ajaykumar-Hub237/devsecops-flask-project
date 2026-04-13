@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devsecops-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flask-api
+  template:
+    metadata:
+      labels:
+        app: flask-api
+    spec:
+      containers:
+      - name: flask-container
+        image: ajaykumarhub237/devsecops-flask-project:latest 
+        ports:
+        - containerPort: 5000
+        # DevSecOps Tip: Security Context adds extra safety
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
